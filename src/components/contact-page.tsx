@@ -39,7 +39,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block text-xs font-medium uppercase tracking-[0.25em] text-gold mb-4"
+            className="inline-block text-xs font-medium uppercase tracking-[0.25em] text-teal mb-4"
           >
             Contact Us
           </motion.span>
@@ -47,10 +47,10 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl md:text-5xl"
+            className="text-3xl font-bold tracking-tight text-teal sm:text-4xl md:text-5xl"
           >
             Get in{' '}
-            <span className="italic font-light text-gold">Touch</span>
+            <span className="italic font-light text-teal-light">Touch</span>
           </motion.h1>
         </div>
 
@@ -62,12 +62,12 @@ export default function ContactPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h2 className="text-xl font-semibold text-charcoal mb-6">
+            <h2 className="text-xl font-semibold text-teal mb-6">
               Send us a Message
             </h2>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <label className="text-xs font-medium uppercase tracking-wider text-charcoal">
+                <label className="text-xs font-medium uppercase tracking-wider text-body-text">
                   Name
                 </label>
                 <Input
@@ -78,12 +78,12 @@ export default function ContactPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="h-11 rounded-none border-light-border text-sm focus-visible:border-gold focus-visible:ring-gold/20"
+                  className="h-11 rounded-none border-light-border text-sm focus-visible:border-teal focus-visible:ring-teal/20"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium uppercase tracking-wider text-charcoal">
+                <label className="text-xs font-medium uppercase tracking-wider text-body-text">
                   Email
                 </label>
                 <Input
@@ -94,12 +94,12 @@ export default function ContactPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="h-11 rounded-none border-light-border text-sm focus-visible:border-gold focus-visible:ring-gold/20"
+                  className="h-11 rounded-none border-light-border text-sm focus-visible:border-teal focus-visible:ring-teal/20"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-medium uppercase tracking-wider text-charcoal">
+                <label className="text-xs font-medium uppercase tracking-wider text-body-text">
                   Message
                 </label>
                 <Textarea
@@ -110,14 +110,14 @@ export default function ContactPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
                   }
-                  className="rounded-none border-light-border text-sm focus-visible:border-gold focus-visible:ring-gold/20"
+                  className="rounded-none border-light-border text-sm focus-visible:border-teal focus-visible:ring-teal/20"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={submitting}
-                className="h-11 rounded-none bg-gold px-8 text-xs font-semibold uppercase tracking-[0.15em] text-white hover:bg-gold/90 transition-all duration-300"
+                className="h-11 rounded-none bg-teal px-8 text-xs font-semibold uppercase tracking-[0.15em] text-white hover:bg-teal-light transition-all duration-300"
               >
                 {submitting ? (
                   'Sending...'
@@ -140,20 +140,20 @@ export default function ContactPage() {
           >
             {/* Contact Cards */}
             <div className="rounded-xl border border-light-border bg-white p-6 space-y-6">
-              <h2 className="text-xl font-semibold text-charcoal">
+              <h2 className="text-xl font-semibold text-teal">
                 Visit Our Store
               </h2>
 
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-cream">
-                    <MapPin className="size-4 text-gold" />
+                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-teal/10">
+                    <MapPin className="size-4 text-teal" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-charcoal mb-1">
+                    <p className="text-xs font-medium uppercase tracking-wider text-body-text mb-1">
                       Address
                     </p>
-                    <p className="text-sm text-warm-gray leading-relaxed">
+                    <p className="text-sm text-body-text leading-relaxed">
                       202 Shaw Rd, South San Francisco,<br />
                       CA 94080, USA
                     </p>
@@ -161,26 +161,26 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-cream">
-                    <Phone className="size-4 text-gold" />
+                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-teal/10">
+                    <Phone className="size-4 text-teal" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-charcoal mb-1">
+                    <p className="text-xs font-medium uppercase tracking-wider text-body-text mb-1">
                       Phone
                     </p>
-                    <p className="text-sm text-warm-gray">(650) 555-0199</p>
+                    <p className="text-sm text-body-text">(650) 555-0199</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-cream">
-                    <Mail className="size-4 text-gold" />
+                  <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-full bg-teal/10">
+                    <Mail className="size-4 text-teal" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-charcoal mb-1">
+                    <p className="text-xs font-medium uppercase tracking-wider text-body-text mb-1">
                       Email
                     </p>
-                    <p className="text-sm text-warm-gray">hello@yoursstore.com</p>
+                    <p className="text-sm text-body-text">hello@yoursstore.com</p>
                   </div>
                 </div>
               </div>

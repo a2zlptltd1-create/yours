@@ -35,17 +35,17 @@ export default function FeaturedProducts() {
         {/* Section Header */}
         <div className="flex flex-col items-start justify-between gap-4 mb-10 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+            <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
               Curated for you
             </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
               Best Sellers
             </h2>
           </div>
           <Button
             variant="ghost"
             onClick={() => navigate('shop')}
-            className="group -my-2 text-sm font-medium uppercase tracking-wider text-warm-gray hover:text-gold hover:bg-transparent"
+            className="group -my-2 text-sm font-medium uppercase tracking-wider text-slate hover:text-teal hover:bg-transparent"
           >
             View All
             <ArrowRight className="ml-2 size-4 transition-transform duration-300 group-hover:translate-x-1" />

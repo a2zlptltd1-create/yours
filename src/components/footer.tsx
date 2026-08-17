@@ -31,7 +31,7 @@ export default function Footer() {
   const { navigate } = useNavStore();
 
   return (
-    <footer className="bg-charcoal text-white">
+    <footer className="bg-teal text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -49,7 +49,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-6">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-6">
               Quick Links
             </h4>
             <ul className="space-y-3">
@@ -60,7 +60,7 @@ export default function Footer() {
                       navigate(link.page);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-sm text-white/60 transition-colors duration-200 hover:text-gold"
+                    className="text-sm text-white/60 transition-colors duration-200 hover:text-teal-light"
                   >
                     {link.label}
                   </button>
@@ -71,7 +71,7 @@ export default function Footer() {
 
           {/* Categories */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-6">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-6">
               Categories
             </h4>
             <ul className="space-y-3">
@@ -82,7 +82,7 @@ export default function Footer() {
                       navigate('shop');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-sm text-white/60 transition-colors duration-200 hover:text-gold"
+                    className="text-sm text-white/60 transition-colors duration-200 hover:text-teal-light"
                   >
                     {cat}
                   </button>
@@ -93,7 +93,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-6">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-6">
               Contact Info
             </h4>
             <div className="space-y-3 text-sm text-white/60">
@@ -102,11 +102,11 @@ export default function Footer() {
                 CA 94080, USA
               </p>
               <p>
-                <span className="text-gold/80">Phone:</span>{' '}
+                <span className="text-teal-light">Phone:</span>{' '}
                 (650) 555-0199
               </p>
               <p>
-                <span className="text-gold/80">Email:</span>{' '}
+                <span className="text-teal-light">Email:</span>{' '}
                 hello@yoursstore.com
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function Footer() {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="flex size-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all duration-300 hover:border-gold/40 hover:text-gold hover:bg-gold/10"
+                className="flex size-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all duration-300 hover:border-teal-light/40 hover:text-teal-light hover:bg-teal-light/10"
               >
                 <social.icon className="size-4" />
               </a>

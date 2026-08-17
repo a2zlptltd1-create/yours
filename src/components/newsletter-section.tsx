@@ -27,22 +27,22 @@ export default function NewsletterSection() {
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
-      className="bg-cream py-16 md:py-20"
+      className="bg-[#F8FAFC] py-16 md:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-xl text-center">
           {/* Icon */}
           <div className="mx-auto mb-6 flex size-14 items-center justify-center rounded-full bg-white shadow-sm">
-            <Mail className="size-6 text-gold" />
+            <Mail className="size-6 text-teal" />
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-teal md:text-4xl">
             Stay in the Loop
           </h2>
 
           {/* Subtext */}
-          <p className="mt-4 text-sm leading-relaxed text-warm-gray max-w-md mx-auto">
+          <p className="mt-4 text-sm leading-relaxed text-body-text max-w-md mx-auto">
             Subscribe for exclusive offers, new arrivals, and style inspiration
             delivered directly to your inbox.
           </p>
@@ -59,7 +59,7 @@ export default function NewsletterSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-12 rounded-none border-light-border bg-white pl-4 pr-4 text-sm placeholder:text-warm-gray/60 focus-visible:border-gold focus-visible:ring-gold/20"
+                className="h-12 rounded-none border-light-border bg-white pl-4 pr-4 text-sm placeholder:text-slate/60 focus-visible:border-teal focus-visible:ring-teal/20"
               />
             </div>
             <Button
@@ -68,7 +68,7 @@ export default function NewsletterSection() {
               className={`h-12 rounded-none px-8 text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 ${
                 subscribed
                   ? 'bg-green-600 hover:bg-green-600 text-white'
-                  : 'bg-gold hover:bg-gold/90 text-white'
+                  : 'bg-teal hover:bg-teal-light text-white'
               }`}
             >
               {subscribed ? (
@@ -82,7 +82,7 @@ export default function NewsletterSection() {
             </Button>
           </form>
 
-          <p className="mt-4 text-xs text-warm-gray/60">
+          <p className="mt-4 text-xs text-slate/60">
             No spam, ever. Unsubscribe at any time.
           </p>
         </div>

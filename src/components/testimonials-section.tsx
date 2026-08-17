@@ -28,10 +28,10 @@ export default function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+          <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
             Testimonials
           </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
             What Our Customers Say
           </h2>
         </div>
@@ -48,16 +48,16 @@ export default function TestimonialsSection() {
             <motion.div
               key={testimonial.id}
               variants={itemVariants}
-              className="group relative rounded-xl border border-light-border bg-white p-6 transition-all duration-500 hover:border-gold/30 hover:shadow-lg"
+              className="group relative rounded-xl border border-light-border bg-white p-6 transition-all duration-500 hover:border-teal/30 hover:shadow-lg"
             >
-              {/* Gold accent line */}
-              <div className="absolute top-0 left-6 right-6 h-px bg-gold/0 transition-all duration-500 group-hover:bg-gold" />
+              {/* Teal accent line */}
+              <div className="absolute top-0 left-6 right-6 h-px bg-teal/0 transition-all duration-500 group-hover:bg-teal" />
 
               {/* Quote icon */}
-              <Quote className="size-6 text-gold/20 mb-4" />
+              <Quote className="size-6 text-teal/20 mb-4" />
 
               {/* Quote Text */}
-              <p className="text-sm leading-relaxed text-warm-gray mb-6">
+              <p className="text-sm leading-relaxed text-body-text mb-6">
                 &ldquo;{testimonial.text}&rdquo;
               </p>
 
@@ -68,7 +68,7 @@ export default function TestimonialsSection() {
                     key={i}
                     className={`size-3.5 ${
                       i < testimonial.rating
-                        ? 'fill-gold text-gold'
+                        ? 'fill-teal text-teal'
                         : 'fill-light-border text-light-border'
                     }`}
                   />
@@ -77,14 +77,14 @@ export default function TestimonialsSection() {
 
               {/* Author */}
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-full bg-cream text-xs font-bold uppercase text-charcoal ring-1 ring-gold/20">
+                <div className="flex size-10 items-center justify-center rounded-full bg-[#F8FAFC] text-xs font-bold uppercase text-teal ring-1 ring-teal/20">
                   {testimonial.avatar}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-charcoal">
+                  <p className="text-sm font-semibold text-body-text">
                     {testimonial.name}
                   </p>
-                  <p className="text-xs text-warm-gray">Verified Buyer</p>
+                  <p className="text-xs text-slate">Verified Buyer</p>
                 </div>
               </div>
             </motion.div>

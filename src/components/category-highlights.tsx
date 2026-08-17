@@ -26,14 +26,14 @@ export default function CategoryHighlights() {
   const { navigate } = useNavStore();
 
   return (
-    <section className="bg-cream py-16 md:py-20">
+    <section className="bg-[#F8FAFC] py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+          <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
             Explore
           </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
             Shop by Category
           </h2>
         </div>
@@ -71,7 +71,7 @@ export default function CategoryHighlights() {
                 <span className="text-sm font-semibold uppercase tracking-wider text-white text-center">
                   {category.name}
                 </span>
-                <div className="mt-2 h-px w-8 bg-gold/0 transition-all duration-500 group-hover:w-12 group-hover:bg-gold" />
+                <div className="mt-2 h-px w-8 bg-teal/0 transition-all duration-500 group-hover:w-12 group-hover:bg-teal" />
               </div>
             </motion.button>
           ))}

@@ -52,7 +52,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-block text-xs font-medium uppercase tracking-[0.25em] text-gold mb-4"
+            className="inline-block text-xs font-medium uppercase tracking-[0.25em] text-teal mb-4"
           >
             Our Story
           </motion.span>
@@ -60,17 +60,17 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl md:text-5xl"
+            className="text-3xl font-bold tracking-tight text-teal sm:text-4xl md:text-5xl"
           >
             Redefining{' '}
-            <span className="italic font-light text-gold">Luxury</span>{' '}
+            <span className="italic font-light text-teal-light">Luxury</span>{' '}
             Retail
           </motion.h1>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-6 mx-auto h-px w-16 bg-gold"
+            className="mt-6 mx-auto h-px w-16 bg-teal"
           />
         </div>
 
@@ -82,7 +82,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-base leading-relaxed text-warm-gray"
+              className="text-base leading-relaxed text-body-text"
             >
               Yours Store was born from a simple yet powerful belief: everyone
               deserves access to authentic, premium products that elevate their
@@ -95,7 +95,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-base leading-relaxed text-warm-gray"
+              className="text-base leading-relaxed text-body-text"
             >
               Our team of passionate curators travels the globe to discover
               exceptional fragrances, accessories, and fashion essentials. Each
@@ -107,7 +107,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base leading-relaxed text-warm-gray"
+              className="text-base leading-relaxed text-body-text"
             >
               At Yours Store, we believe that luxury is not just about price
               tags—it&apos;s about the experience. From our carefully designed
@@ -120,10 +120,10 @@ export default function AboutPage() {
         {/* Why Choose Yours Store */}
         <div className="mb-24">
           <div className="text-center mb-12">
-            <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+            <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
               Why Us
             </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
               Why Choose Yours Store
             </h2>
           </div>
@@ -137,15 +137,15 @@ export default function AboutPage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                className="group text-center rounded-xl border border-light-border bg-white p-8 transition-all duration-500 hover:border-gold/30 hover:shadow-lg"
+                className="group text-center rounded-xl border border-light-border bg-white p-8 transition-all duration-500 hover:border-teal/30 hover:shadow-lg"
               >
-                <div className="mx-auto mb-6 flex size-14 items-center justify-center rounded-full bg-cream transition-colors duration-300 group-hover:bg-gold/10">
-                  <feature.icon className="size-6 text-gold" />
+                <div className="mx-auto mb-6 flex size-14 items-center justify-center rounded-full bg-[#F8FAFC] transition-colors duration-300 group-hover:bg-teal/10">
+                  <feature.icon className="size-6 text-teal" />
                 </div>
-                <h3 className="text-lg font-semibold text-charcoal mb-3">
+                <h3 className="text-lg font-semibold text-body-text mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-warm-gray">
+                <p className="text-sm leading-relaxed text-body-text">
                   {feature.description}
                 </p>
               </motion.div>
@@ -154,13 +154,13 @@ export default function AboutPage() {
         </div>
 
         {/* Our Values */}
-        <div className="bg-cream -mx-4 px-4 py-16 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="bg-[#F8FAFC] -mx-4 px-4 py-16 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+              <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
                 What Drives Us
               </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
                 Our Values
               </h2>
             </div>
@@ -174,10 +174,10 @@ export default function AboutPage() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   variants={fadeUp}
-                  className="group flex flex-col items-center gap-3 rounded-lg border border-light-border bg-white p-6 transition-all duration-300 hover:border-gold/30 hover:shadow-md"
+                  className="group flex flex-col items-center gap-3 rounded-lg border border-light-border bg-white p-6 transition-all duration-300 hover:border-teal/30 hover:shadow-md"
                 >
-                  <value.icon className="size-5 text-gold/60 transition-colors duration-300 group-hover:text-gold" />
-                  <span className="text-xs font-medium uppercase tracking-wider text-charcoal text-center">
+                  <value.icon className="size-5 text-teal/60 transition-colors duration-300 group-hover:text-teal" />
+                  <span className="text-xs font-medium uppercase tracking-wider text-body-text text-center">
                     {value.label}
                   </span>
                 </motion.div>

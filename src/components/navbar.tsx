@@ -41,11 +41,7 @@ export default function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-white/90 backdrop-blur-lg shadow-sm border-b border-light-border'
-          : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-teal shadow-sm"
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between md:h-20">
@@ -54,10 +50,10 @@ export default function Navbar() {
             onClick={() => navigate('home')}
             className="group flex flex-col items-center"
           >
-            <span className="text-2xl font-bold tracking-[0.3em] text-charcoal transition-colors duration-300 group-hover:text-gold md:text-3xl">
+            <span className="text-2xl font-bold tracking-[0.3em] text-white transition-colors duration-300 group-hover:text-white/80 md:text-3xl">
               YOURS
             </span>
-            <span className="text-[0.5rem] tracking-[0.4em] text-warm-gray uppercase">
+            <span className="text-[0.5rem] tracking-[0.4em] text-white/60 uppercase">
               Store
             </span>
           </button>
@@ -70,15 +66,15 @@ export default function Navbar() {
                 onClick={() => navigate(link.page)}
                 className={`relative text-sm font-medium uppercase tracking-widest transition-colors duration-300 ${
                   currentPage === link.page
-                    ? 'text-charcoal'
-                    : 'text-warm-gray hover:text-charcoal'
+                    ? 'text-white'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 {link.label}
                 {currentPage === link.page && (
                   <motion.div
                     layoutId="navbar-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-teal-light"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -91,7 +87,7 @@ export default function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="text-charcoal hover:text-gold hover:bg-transparent"
+              className="text-white hover:text-white/80 hover:bg-transparent"
             >
               <Search className="size-5" />
               <span className="sr-only">Search</span>
@@ -100,7 +96,7 @@ export default function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="relative text-charcoal hover:text-gold hover:bg-transparent"
+              className="relative text-white hover:text-white/80 hover:bg-transparent"
               onClick={openCart}
             >
               <ShoppingBag className="size-5" />
@@ -108,7 +104,7 @@ export default function Navbar() {
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-white"
+                  className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-white text-[10px] font-bold text-teal"
                 >
                   {totalItems()}
                 </motion.span>
@@ -122,7 +118,7 @@ export default function Navbar() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="text-charcoal hover:text-gold hover:bg-transparent md:hidden"
+                  className="text-white hover:text-white/80 hover:bg-transparent md:hidden"
                 >
                   <Menu className="size-5" />
                   <span className="sr-only">Menu</span>
@@ -130,7 +126,7 @@ export default function Navbar() {
               </SheetTrigger>
               <SheetContent side="right" className="w-80">
                 <SheetHeader className="pt-8">
-                  <SheetTitle className="text-xl font-bold tracking-[0.2em] text-charcoal">
+                  <SheetTitle className="text-xl font-bold tracking-[0.2em] text-teal">
                     YOURS
                   </SheetTitle>
                 </SheetHeader>
@@ -145,8 +141,8 @@ export default function Navbar() {
                       }}
                       className={`rounded-lg px-4 py-3 text-left text-sm font-medium uppercase tracking-widest transition-all duration-200 ${
                         currentPage === link.page
-                          ? 'bg-cream text-gold'
-                          : 'text-warm-gray hover:bg-cream/60 hover:text-charcoal'
+                          ? 'bg-teal/10 text-teal'
+                          : 'text-slate hover:bg-teal/5 hover:text-teal'
                       }`}
                     >
                       {link.label}

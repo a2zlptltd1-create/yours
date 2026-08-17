@@ -73,10 +73,10 @@ export default function ShopPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Title */}
         <div className="mb-8 md:mb-10">
-          <span className="text-xs font-medium uppercase tracking-[0.25em] text-gold">
+          <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
             Browse Collection
           </span>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-charcoal md:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
             Shop All
           </h1>
         </div>
@@ -85,15 +85,15 @@ export default function ShopPage() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Category Filter */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-hide">
-            <SlidersHorizontal className="size-4 text-warm-gray mr-1 flex-shrink-0" />
+            <SlidersHorizontal className="size-4 text-slate mr-1 flex-shrink-0" />
             {allCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`flex-shrink-0 rounded-none px-4 py-2 text-xs font-medium uppercase tracking-wider transition-all duration-300 ${
                   activeCategory === cat
-                    ? 'bg-charcoal text-white'
-                    : 'bg-cream text-warm-gray hover:bg-charcoal hover:text-white'
+                    ? 'bg-teal text-white'
+                    : 'bg-[#F8FAFC] text-slate hover:bg-teal hover:text-white'
                 }`}
               >
                 {cat}
@@ -121,9 +121,9 @@ export default function ShopPage() {
         </div>
 
         {/* Product Count */}
-        <p className="mb-6 text-sm text-warm-gray">
+        <p className="mb-6 text-sm text-slate">
           Showing{' '}
-          <span className="font-medium text-charcoal">
+          <span className="font-medium text-body-text">
             {filteredAndSorted.length}
           </span>{' '}
           {filteredAndSorted.length === 1 ? 'product' : 'products'}
@@ -147,10 +147,10 @@ export default function ShopPage() {
         {/* Empty State */}
         {filteredAndSorted.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20">
-            <p className="text-lg font-medium text-charcoal">
+            <p className="text-lg font-medium text-teal">
               No products found
             </p>
-            <p className="mt-1 text-sm text-warm-gray">
+            <p className="mt-1 text-sm text-slate">
               Try a different category or filter.
             </p>
           </div>

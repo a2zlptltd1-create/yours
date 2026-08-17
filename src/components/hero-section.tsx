@@ -31,7 +31,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mb-6"
           >
-            <span className="inline-block border border-gold/40 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-gold">
+            <span className="inline-block border border-teal/40 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em] text-white">
               Premium Collection 2026
             </span>
           </motion.div>
@@ -46,7 +46,7 @@ export default function HeroSection() {
             Define
             <br />
             Your{' '}
-            <span className="font-light italic text-gold">Style</span>
+            <span className="font-light italic text-teal-light">Style</span>
           </motion.h1>
 
           {/* Subheading */}
@@ -70,7 +70,7 @@ export default function HeroSection() {
             <Button
               onClick={() => navigate('shop')}
               size="lg"
-              className="group h-12 rounded-none bg-gold px-8 text-sm font-semibold uppercase tracking-[0.15em] text-white hover:bg-gold/90 transition-all duration-300"
+              className="group h-12 rounded-none bg-teal px-8 text-sm font-semibold uppercase tracking-[0.15em] text-white hover:bg-teal-light transition-all duration-300"
             >
               Shop Now
               <ArrowRight className="ml-2 size-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -6,6 +6,7 @@ import HeroSection from '@/components/hero-section';
 import FeaturedProducts from '@/components/featured-products';
 import CategoryHighlights from '@/components/category-highlights';
 import TestimonialsSection from '@/components/testimonials-section';
+import CategoryProductsSection from '@/components/category-products-section';
 import NewsletterSection from '@/components/newsletter-section';
 import ShopPage from '@/components/shop-page';
 import AboutPage from '@/components/about-page';
@@ -29,6 +30,7 @@ export default function HomePage() {
             <FeaturedProducts />
             <CategoryHighlights />
             <TestimonialsSection />
+            <CategoryProductsSection />
             <NewsletterSection />
           </>
         );
