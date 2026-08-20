@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { Gem, ShieldCheck, Lightbulb, Heart, Leaf, Award, Globe, Sparkles } from 'lucide-react';
 
 const features = [
@@ -33,7 +33,7 @@ const values = [
   { icon: ShieldCheck, label: 'Customer First' },
 ];
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1,
