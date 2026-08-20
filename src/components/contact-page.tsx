@@ -16,18 +16,28 @@ export default function ContactPage() {
   });
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'contact', ...formData }),
+      });
+      if (!response.ok) throw new Error('Unable to send message');
       toast.success('Message sent!', {
         description: 'Thank you for reaching out. We will get back to you soon.',
       });
       setFormData({ name: '', email: '', message: '' });
+    } catch {
+      toast.error('Message not sent', {
+        description: 'Please try again in a moment.',
+      });
+    } finally {
       setSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (

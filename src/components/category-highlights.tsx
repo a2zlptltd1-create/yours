@@ -23,7 +23,7 @@ const itemVariants = {
 };
 
 export default function CategoryHighlights() {
-  const { navigate } = useNavStore();
+  const { navigate, setSearchQuery } = useNavStore();
 
   return (
     <section className="bg-[#F8FAFC] py-16 md:py-20">
@@ -52,7 +52,10 @@ export default function CategoryHighlights() {
               variants={itemVariants}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => navigate('shop')}
+              onClick={() => {
+                setSearchQuery(category.name);
+                navigate('shop');
+              }}
               className="group relative aspect-square overflow-hidden rounded-lg"
             >
               {/* Background Image */}

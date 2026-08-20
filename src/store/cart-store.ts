@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export interface Product {
   id: string;
@@ -17,6 +18,7 @@ export interface CartItem extends Product {
 interface CartState {
   items: CartItem[];
   isOpen: boolean;
+  hasHydrated: boolean;
   addItem: (product: Product) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
@@ -28,9 +30,10 @@ interface CartState {
   totalPrice: () => number;
 }
 
-export const useCartStore = create<CartState>((set, get) => ({
+export const useCartStore = create<CartState>()(persist((set, get) => ({
   items: [],
   isOpen: false,
+  hasHydrated: false,
 
   addItem: (product) =>
     set((state) => {
@@ -69,4 +72,9 @@ export const useCartStore = create<CartState>((set, get) => ({
   totalItems: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
   totalPrice: () =>
     get().items.reduce((sum, item) => sum + item.price * item.quantity, 0),
+}), {
+  name: 'yours-store-cart',
+  onRehydrateStorage: () => (state) => {
+    if (state) useCartStore.setState({ hasHydrated: true });
+  },
 }));

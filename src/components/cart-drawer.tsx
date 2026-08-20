@@ -12,10 +12,12 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCartStore } from '@/store/cart-store';
+import { useRouter } from 'next/navigation';
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, totalPrice } =
     useCartStore();
+  const router = useRouter();
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
@@ -138,7 +140,13 @@ export default function CartDrawer() {
               <p className="text-xs text-slate">
                 Shipping and taxes calculated at checkout
               </p>
-              <Button className="w-full bg-teal hover:bg-teal-light text-white h-12 text-sm font-semibold uppercase tracking-wider rounded-none">
+              <Button
+                onClick={() => {
+                  closeCart();
+                  router.push('/checkout');
+                }}
+                className="w-full bg-teal hover:bg-teal-light text-white h-12 text-sm font-semibold uppercase tracking-wider rounded-none"
+              >
                 Checkout
               </Button>
             </div>
