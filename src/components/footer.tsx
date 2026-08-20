@@ -7,7 +7,8 @@ import { useNavStore, type PageType } from '@/store/nav-store';
 const quickLinks: { label: string; page: PageType }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Shop', page: 'shop' },
-  { label: 'About', page: 'about' },
+  { label: 'Collections', page: 'collections' },
+  { label: 'Our Story', page: 'about' },
   { label: 'Contact', page: 'contact' },
 ];
 

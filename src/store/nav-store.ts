@@ -1,6 +1,14 @@
 import { create } from "zustand";
 
-export type PageType = "home" | "shop" | "about" | "contact";
+export type PageType = "home" | "shop" | "collections" | "about" | "contact";
+
+const pagePaths: Record<PageType, string> = {
+  home: '/',
+  shop: '/shop',
+  collections: '/collections',
+  about: '/our-story',
+  contact: '/contact',
+};
 
 interface NavState {
   currentPage: PageType;
@@ -13,7 +21,12 @@ interface NavState {
 
 export const useNavStore = create<NavState>((set) => ({
   currentPage: "home",
-  navigate: (page) => set({ currentPage: page }),
+  navigate: (page) => {
+    set({ currentPage: page });
+    if (typeof window !== 'undefined') {
+      window.location.assign(pagePaths[page]);
+    }
+  },
   searchOpen: false,
   searchQuery: "",
   setSearchOpen: (open) => set({ searchOpen: open }),

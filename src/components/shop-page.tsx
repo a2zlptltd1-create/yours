@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/select';
 import ProductCard from '@/components/product-card';
 import { products, categories } from '@/data/products';
+import { useNavStore } from '@/store/nav-store';
 
 const allCategories = ['All', ...categories.map((c) => c.name)];
 
@@ -40,9 +41,16 @@ const itemVariants = {
   },
 };
 
-export default function ShopPage() {
+export default function ShopPage({
+  eyebrow = 'Browse Collection',
+  title = 'Shop All',
+}: {
+  eyebrow?: string;
+  title?: string;
+}) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [sortBy, setSortBy] = useState('featured');
+  const { searchQuery } = useNavStore();
 
   const filteredAndSorted = useMemo(() => {
     let result = [...products];
@@ -50,6 +58,15 @@ export default function ShopPage() {
     // Filter
     if (activeCategory !== 'All') {
       result = result.filter((p) => p.category === activeCategory);
+    }
+
+    const query = searchQuery.trim().toLowerCase();
+    if (query) {
+      result = result.filter((p) =>
+        [p.name, p.category, p.description].some((value) =>
+          value.toLowerCase().includes(query),
+        ),
+      );
     }
 
     // Sort
@@ -66,7 +83,7 @@ export default function ShopPage() {
     }
 
     return result;
-  }, [activeCategory, sortBy]);
+  }, [activeCategory, searchQuery, sortBy]);
 
   return (
     <section className="min-h-screen bg-white pt-24 pb-16 md:pt-28 md:pb-20">
@@ -74,10 +91,10 @@ export default function ShopPage() {
         {/* Page Title */}
         <div className="mb-8 md:mb-10">
           <span className="text-xs font-medium uppercase tracking-[0.25em] text-teal">
-            Browse Collection
+            {eyebrow}
           </span>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-teal md:text-4xl">
-            Shop All
+            {title}
           </h1>
         </div>
 
@@ -151,7 +168,7 @@ export default function ShopPage() {
               No products found
             </p>
             <p className="mt-1 text-sm text-slate">
-              Try a different category or filter.
+              Try a different search or category filter.
             </p>
           </div>
         )}

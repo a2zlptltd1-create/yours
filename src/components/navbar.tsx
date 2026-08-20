@@ -3,7 +3,16 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Search, ShoppingBag, Menu } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import {
   Sheet,
   SheetContent,
@@ -18,12 +27,20 @@ import { useCartStore } from '@/store/cart-store';
 const navLinks: { label: string; page: PageType }[] = [
   { label: 'Home', page: 'home' },
   { label: 'Shop', page: 'shop' },
-  { label: 'About', page: 'about' },
+  { label: 'Collections', page: 'collections' },
+  { label: 'Our Story', page: 'about' },
   { label: 'Contact', page: 'contact' },
 ];
 
 export default function Navbar() {
-  const { currentPage, navigate } = useNavStore();
+  const {
+    navigate,
+    searchOpen,
+    searchQuery,
+    setSearchOpen,
+    setSearchQuery,
+  } = useNavStore();
+  const pathname = usePathname();
   const { openCart, totalItems } = useCartStore();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -65,13 +82,13 @@ export default function Navbar() {
                 key={link.page}
                 onClick={() => navigate(link.page)}
                 className={`relative text-sm font-medium uppercase tracking-widest transition-colors duration-300 ${
-                  currentPage === link.page
+                  pathname === ({ home: '/', shop: '/shop', collections: '/collections', about: '/our-story', contact: '/contact' }[link.page])
                     ? 'text-white'
                     : 'text-white/70 hover:text-white'
                 }`}
               >
                 {link.label}
-                {currentPage === link.page && (
+                {pathname === ({ home: '/', shop: '/shop', collections: '/collections', about: '/our-story', contact: '/contact' }[link.page]) && (
                   <motion.div
                     layoutId="navbar-indicator"
                     className="absolute -bottom-1 left-0 right-0 h-0.5 bg-teal-light"
@@ -88,6 +105,7 @@ export default function Navbar() {
               variant="ghost"
               size="icon"
               className="text-white hover:text-white/80 hover:bg-transparent"
+              onClick={() => setSearchOpen(true)}
             >
               <Search className="size-5" />
               <span className="sr-only">Search</span>
@@ -140,7 +158,7 @@ export default function Navbar() {
                         setMobileOpen(false);
                       }}
                       className={`rounded-lg px-4 py-3 text-left text-sm font-medium uppercase tracking-widest transition-all duration-200 ${
-                        currentPage === link.page
+                        pathname === ({ home: '/', shop: '/shop', collections: '/collections', about: '/our-story', contact: '/contact' }[link.page])
                           ? 'bg-teal/10 text-teal'
                           : 'text-slate hover:bg-teal/5 hover:text-teal'
                       }`}
@@ -154,6 +172,35 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
+      <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
+        <DialogContent className="rounded-none border-light-border">
+          <DialogHeader>
+            <DialogTitle className="text-teal">Search the collection</DialogTitle>
+            <DialogDescription>
+              Find fragrances, accessories, and fashion essentials.
+            </DialogDescription>
+          </DialogHeader>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              navigate('shop');
+              setSearchOpen(false);
+            }}
+            className="flex gap-2"
+          >
+            <Input
+              autoFocus
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+            <Button type="submit" className="rounded-none bg-teal text-white hover:bg-teal-light">
+              Search
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </motion.header>
   );
 }
